@@ -193,7 +193,7 @@ footer{overflow:hidden}footer p{position:relative;z-index:1}.front{overflow:visi
  <h2>Вы придёте?</h2>
  <p style="margin-top:14px">Откроется WhatsApp с готовым ответом для Светы, мамы Давида. Останется вписать имя и отправить.</p>
  <div class="ans" id="ru"></div>
- <div class="ko" lang="ko"><p>참석 여부를 알려 주세요</p><div class="ans" id="ko"></div><p id="kakao" role="status" style="font-size:16px;margin-top:14px" hidden>카카오톡이 열립니다. 답장 문구는 자동으로 복사되니 채팅창에 붙여넣어 주세요.</p></div>
+ <div class="ko" lang="ko"><p>참석 여부를 알려 주세요</p><div class="ans" id="ko"></div><p id="kakao" role="status" style="font-size:16px;margin-top:14px" hidden>버튼을 누르면 답장이 복사되고 다비드 엄마 스베틀라나의 카카오톡 프로필이 열립니다. 친구 추가 후 채팅창에 붙여넣어 주세요.</p></div>
  <p class="tel">WhatsApp Светы: +7 777 159 44 66</p>
 </div></section>
 
@@ -232,8 +232,8 @@ footer{overflow:hidden}footer p{position:relative;z-index:1}.front{overflow:visi
 // ====== ДАТА ПРАЗДНИКА: меняется только здесь ======
 const PARTY = {year: 2027, month: 8, day: 21, confirmed: true}; // confirmed: false покажет пометку «Дата предварительная»
 const PHONE = '77771594466';
-// Ссылка Светы на чат в KakaoTalk (https://open.kakao.com/...). Пока пусто, корейские кнопки открывают WhatsApp
-const KAKAO = '';
+// Профиль Светы в KakaoTalk, ссылка из её QR-кода (дефис в конце нужен). Если оставить пустым, корейские кнопки откроют WhatsApp
+const KAKAO = 'http://qr.kakao.com/talk/l_.brdBnUsDJeD0UK2IW3SFOdps-';
 
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -273,7 +273,17 @@ if (KAKAO) {
  for (const a of $('ko').children) {
   const t = new URL(a.href).searchParams.get('text').replace(/ \((Буду|Не буду)[^)]*\)/, '');
   a.href = KAKAO;
-  a.addEventListener('click', () => { navigator.clipboard?.writeText(t).then(() => $('kakao').textContent = '답장이 복사되었습니다. 카카오톡 채팅창에 붙여넣고 이름을 적어 주세요.').catch(() => {}); });
+  a.removeAttribute('target');
+  // копируем сразу, до перехода в приложение
+  a.addEventListener('click', () => {
+   const x = document.createElement('textarea');
+   x.value = t; x.readOnly = true; x.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+   document.body.append(x); x.select(); x.setSelectionRange(0, t.length);
+   const ok = document.execCommand('copy');
+   x.remove();
+   const done = () => $('kakao').textContent = '답장이 복사되었습니다. 카카오톡에서 친구 추가 후 채팅창에 붙여넣고 이름을 적어 주세요.';
+   ok ? done() : navigator.clipboard?.writeText(t).then(done).catch(() => {});
+  });
  }
 }
 
@@ -314,7 +324,7 @@ const ui = () => { const on = !au.paused; s.classList.toggle('on', on); s.setAtt
 au.onplay = au.onpause = ui;
 const play = () => au.play().catch(() => {});
 s.onclick = () => { want = au.paused; want ? play() : au.pause(); };
-const first = e => { if (s.contains(e.target) || !want) return; if (e.target.closest?.('a[target]')) return; au.play().then(() => { document.removeEventListener('click', first); }).catch(() => {}); };
+const first = e => { if (s.contains(e.target) || !want) return; if (e.target.closest?.('a[href^=http]')) return; au.play().then(() => { document.removeEventListener('click', first); }).catch(() => {}); };
 document.addEventListener('click', first);
 let was = false;
 document.addEventListener('visibilitychange', () => { if (document.hidden) { was = !au.paused; au.pause(); } else if (was && want) play(); });
