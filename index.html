@@ -183,8 +183,8 @@ footer{overflow:hidden}footer p{position:relative;z-index:1}.front{overflow:visi
  <h2>Республика Корея, г. Ансан</h2>
  <p class="addr" lang="ko" id="addr">경기 안산시 단원구 고잔동 681-6, 빅토리아파티하우스</p>
  <div class="row">
-  <a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B3%A0%EC%9E%94%EB%8F%99%20681-6">Naver Карты</a>
-  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B3%A0%EC%9E%94%EB%8F%99%20681-6">Google Карты</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B3%A0%EC%9E%94%EB%8F%99%20681-6">Naver Map</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%EA%B2%BD%EA%B8%B0%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EA%B3%A0%EC%9E%94%EB%8F%99%20681-6">Google Maps</a>
   <button class="btn line" id="copy">Скопировать адрес</button>
  </div>
 </div></section>
@@ -193,7 +193,7 @@ footer{overflow:hidden}footer p{position:relative;z-index:1}.front{overflow:visi
  <h2>Вы придёте?</h2>
  <p style="margin-top:14px">Откроется WhatsApp с готовым ответом для Светы, мамы Давида. Останется вписать имя и отправить.</p>
  <div class="ans" id="ru"></div>
- <div class="ko" lang="ko"><p>참석 여부를 알려 주세요</p><div class="ans" id="ko"></div><p id="kakao" role="status" style="font-size:16px;margin-top:14px" hidden>버튼을 누르면 답장이 복사되고 다비드 엄마 스베틀라나의 카카오톡 프로필이 열립니다. 친구 추가 후 채팅창에 붙여넣어 주세요.</p></div>
+ <div class="ko" lang="ko"><p>참석 여부를 알려 주세요</p><div class="ans" id="ko"></div><p id="kakao" role="status" style="font-size:16px;margin-top:14px" hidden>버튼을 누르면 답장이 복사되고 카카오톡 단체 채팅방 초대가 열립니다. 입장 후 채팅창에 붙여넣고 이름을 적어 주세요.</p></div>
  <p class="tel">WhatsApp Светы: +7 777 159 44 66</p>
 </div></section>
 
@@ -232,8 +232,8 @@ footer{overflow:hidden}footer p{position:relative;z-index:1}.front{overflow:visi
 // ====== ДАТА ПРАЗДНИКА: меняется только здесь ======
 const PARTY = {year: 2027, month: 8, day: 21, confirmed: true}; // confirmed: false покажет пометку «Дата предварительная»
 const PHONE = '77771594466';
-// Профиль Светы в KakaoTalk, ссылка из её QR-кода (дефис в конце нужен). Если оставить пустым, корейские кнопки откроют WhatsApp
-const KAKAO = 'http://qr.kakao.com/talk/l_.brdBnUsDJeD0UK2IW3SFOdps-';
+// Приглашение в группу KakaoTalk. Если оставить пустым, корейские кнопки откроют WhatsApp
+const KAKAO = 'https://invite.kakao.com/tc/sURg1yu2Ut';
 
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -281,7 +281,7 @@ if (KAKAO) {
    document.body.append(x); x.select(); x.setSelectionRange(0, t.length);
    const ok = document.execCommand('copy');
    x.remove();
-   const done = () => $('kakao').textContent = '답장이 복사되었습니다. 카카오톡에서 친구 추가 후 채팅창에 붙여넣고 이름을 적어 주세요.';
+   const done = () => $('kakao').textContent = '답장이 복사되었습니다. 카카오톡 단체 채팅방에 입장한 후 채팅창에 붙여넣고 이름을 적어 주세요.';
    ok ? done() : navigator.clipboard?.writeText(t).then(done).catch(() => {});
   });
  }
